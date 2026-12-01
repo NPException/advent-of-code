@@ -15,20 +15,24 @@
 (def test-input "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76")
 
 
-
-(defn part-1
-  [input]
+(defn multiply-thingies
+  [input most?]
   (->> (u/read-as-vector input)
        (frequencies)
-       (sort-by val (Comparator/reverseOrder))
+       (sort-by val (if most? (Comparator/reverseOrder) compare))
        (take 3)
        (map key)
        (apply *)))
 
 
+(defn part-1
+  [input]
+  (multiply-thingies input true))
+
+
 (defn part-2
   [input]
-  )
+  (multiply-thingies input false))
 
 
 (comment
@@ -38,8 +42,8 @@
   (crit/quick-bench (part-1 task-input))
 
   ;; Part 2
-  (part-2 test-input)                                       ; =>
-  (part-2 task-input)                                       ; =>
+  (part-2 test-input)                                       ; => 193050
+  (part-2 task-input)                                       ; => 302342992
   (crit/quick-bench (part-2 task-input))
 
   )
